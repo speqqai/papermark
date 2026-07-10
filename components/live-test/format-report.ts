@@ -7,3 +7,5 @@ import { normalizeDurationMs } from "./normalize-duration";
 export function formatDurationReport(label: string, durationMs: number): string {
   return `${label}: ${normalizeDurationMs(durationMs)}s`;
 }
+
+// touched during live force-push probe
