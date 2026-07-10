@@ -115,3 +115,14 @@ export const timeFormatter = (number: number) => {
 
   return `${minutes}:${secondsFormatted}`;
 };
+
+/**
+ * Sums per-version average durations into a single total per page, so bar
+ * charts can render an aggregate view without version breakdown.
+ */
+export const sumDurationsByPage = (rows: Data[]): SumData[] => {
+  return rows.map((row) => ({
+    pageNumber: row.pageNumber,
+    sum_duration: row.data.reduce((total, entry) => total + entry.avg_duration, 0),
+  }));
+};
